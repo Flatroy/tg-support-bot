@@ -37,7 +37,7 @@ class TopicCreateJob implements ShouldQueue
 
     public function __construct(
         int $botUserId,
-        TelegramMethods $telegramMethods = null,
+        ?TelegramMethods $telegramMethods = null,
         ?string $senderName = null,
     ) {
         $this->botUserId = $botUserId;
