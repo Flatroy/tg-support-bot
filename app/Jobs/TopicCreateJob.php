@@ -54,7 +54,7 @@ class TopicCreateJob implements ShouldQueue
         try {
             $this->botUser = BotUser::find($this->botUserId);
 
-            $topicName = $this->generateNameTopic($this->botUser);
+            $topicName = $this->topicName($this->botUser);
 
             $response = $this->telegramMethods->sendQueryTelegram('createForumTopic', [
                 'chat_id' => config('traffic_source.settings.telegram.group_id'),
@@ -83,6 +83,21 @@ class TopicCreateJob implements ShouldQueue
         } catch (\Throwable $e) {
             Log::channel('loki')->log($e->getCode() === 1 ? 'warning' : 'error', $e->getMessage(), ['file' => $e->getFile(), 'line' => $e->getLine()]);
         }
+    }
+
+    /**
+     * Topic name with the service in front, such as "[VPN] John Smith".
+     *
+     * @param BotUser $botUser
+     *
+     * @return string
+     */
+    public function topicName(BotUser $botUser): string
+    {
+        $name = $this->generateNameTopic($botUser);
+        $service = $botUser->serviceLabel();
+
+        return $service === '' ? $name : "[{$service}] {$name}";
     }
 
     /**

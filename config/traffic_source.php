@@ -9,6 +9,11 @@ return [
             // use IPv4 only to connect to Telegram api
             'force_ipv4' => (bool)env('TELEGRAM_FORCE_IPV4', false),
             'template_topic_name' => env('TELEGRAM_TOPIC_NAME', ''),
+            // One bot supports several services: t.me/<bot>?start=<key> picks one, a plain /start asks
+            'services' => [
+                'mail' => 'Email',
+                'vpn' => 'VPN',
+            ],
         ],
         'telegram_ai' => [
             'username' => env('TELEGRAM_AI_BOT_USERNAME', ''),

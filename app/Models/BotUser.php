@@ -4,12 +4,12 @@ namespace App\Models;
 
 use App\DTOs\External\ExternalMessageDto;
 use App\DTOs\TelegramUpdateDto;
+use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\Log;
-use Exception;
 
 /**
  * @property int               $id
@@ -20,6 +20,7 @@ use Exception;
  * @property mixed             $lastMessageManager
  * @property ExternalUser|null $externalUser
  * @property bool              $is_banned
+ * @property string|null       $service
  */
 class BotUser extends Model
 {
@@ -33,6 +34,7 @@ class BotUser extends Model
         'platform',
         'is_banned',
         'banned_at',
+        'service',
     ];
 
     /**
@@ -241,6 +243,16 @@ class BotUser extends Model
         } catch (\Throwable $e) {
             return null;
         }
+    }
+
+    /**
+     * Name of the service the user writes about, empty when not known.
+     *
+     * @return string
+     */
+    public function serviceLabel(): string
+    {
+        return config('traffic_source.settings.telegram.services')[$this->service] ?? '';
     }
 
     /**

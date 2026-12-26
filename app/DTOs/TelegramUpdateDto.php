@@ -19,7 +19,7 @@ use Spatie\LaravelData\Data;
  * @property array|null  $replyToMessage
  * @property int|null    $messageThreadId
  * @property int|null    $messageId
- * @property int|null    $callbackId
+ * @property string|null $callbackId
  * @property string|null $text
  * @property array|null  $entities
  * @property string|null $caption
@@ -43,7 +43,7 @@ class TelegramUpdateDto extends Data
         public ?array  $replyToMessage = null,
         public ?int    $messageThreadId = null,
         public ?int    $messageId = null,
-        public ?int    $callbackId = null,
+        public ?string $callbackId = null,
         public ?string $text = null,
         public ?array  $entities = null,
         public ?string $caption = null,

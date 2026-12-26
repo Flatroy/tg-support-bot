@@ -35,7 +35,7 @@ class SendContactMessage
             'methodQuery' => 'sendMessage',
             'chat_id' => config('traffic_source.settings.telegram.group_id'),
             'message_thread_id' => $botUser->topic_id,
-            'text' => $this->createContactMessage($botUser->chat_id, $botUser->platform),
+            'text' => $this->createContactMessage($botUser->chat_id, $botUser->platform, $botUser->serviceLabel()),
             'parse_mode' => 'html',
             'reply_markup' => [
                 'inline_keyboard' => $this->getKeyboard($botUser),
@@ -48,14 +48,18 @@ class SendContactMessage
      *
      * @param int    $chatId
      * @param string $platform
+     * @param string $service
      *
      * @return string
      */
-    public function createContactMessage(int $chatId, string $platform): string
+    public function createContactMessage(int $chatId, string $platform, string $service = ''): string
     {
         try {
             $textMessage = "<b>КОНТАКТНАЯ ИНФОРМАЦИЯ</b> \n";
             $textMessage .= "Источник: {$platform} \n";
+            if ($service !== '') {
+                $textMessage .= "Сервис: {$service} \n";
+            }
             $textMessage .= "ID: {$chatId} \n";
 
             if ($platform === 'telegram') {

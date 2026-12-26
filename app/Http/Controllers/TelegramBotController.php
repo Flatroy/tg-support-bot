@@ -9,6 +9,7 @@ use App\Actions\Telegram\SendAiAnswerMessage;
 use App\Actions\Telegram\SendBannedMessage;
 use App\Actions\Telegram\SendContactMessage;
 use App\Actions\Telegram\SendStartMessage;
+use App\Actions\Telegram\SetUserService;
 use App\DTOs\TelegramUpdateDto;
 use App\DTOs\TGTextMessageDto;
 use App\Jobs\SendTelegramSimpleQueryJob;
@@ -76,6 +77,8 @@ class TelegramBotController
                 (new BannedContactMessage())->execute($this->botUser, $banStatus, $this->dataHook->messageId);
             } elseif ($this->dataHook->callbackData === 'close_topic') {
                 (new CloseTopic())->execute($this->botUser);
+            } elseif (str_starts_with((string) $this->dataHook->callbackData, SetUserService::CALLBACK_PREFIX) && $this->dataHook->typeSource === 'private') {
+                (new SetUserService())->executeFromButton($this->botUser, $this->dataHook);
             }
 
             die();
@@ -152,7 +155,7 @@ class TelegramBotController
         } else {
             switch ($this->dataHook->typeQuery) {
                 case 'message':
-                    if ($this->dataHook->text === '/start' && !$this->isSupergroup()) {
+                    if (preg_match('~^/start(\s|$)~', (string) $this->dataHook->text) && !$this->isSupergroup()) {
                         (new SendStartMessage())->execute($this->dataHook);
                     } elseif ($this->dataHook->text !== null && str_contains($this->dataHook->text, '/ai_generate') && ($this->isSupergroup() || $this->dataHook->typeSource === 'group')) {
                         (new SendAiAnswerMessage())->execute($this->dataHook);
