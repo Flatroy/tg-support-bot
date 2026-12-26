@@ -46,6 +46,7 @@ return [
                 'base_url' => env('GOWA_BASE_URL', 'http://localhost:3000'),
                 'device_id' => env('GOWA_DEVICE_ID', ''),
                 'basic_auth' => env('GOWA_BASIC_AUTH', ''), // e.g., 'admin:password'
+                'webhook_secret' => env('GOWA_WEBHOOK_SECRET', ''), // same value as WHATSAPP_WEBHOOK_SECRET in GOWA
             ],
         ],
     ],

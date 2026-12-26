@@ -242,7 +242,7 @@ class ConnectGowaDevice extends Command
         $this->info(config('app.url') . '/api/gowa/bot');
         $this->newLine();
         $this->info('Start GOWA with webhook:');
-        $this->info('./whatsapp rest --webhook="' . config('app.url') . '/api/gowa/bot"');
+        $this->info('./whatsapp rest --webhook="' . config('app.url') . '/api/gowa/bot" --webhook-secret="<GOWA_WEBHOOK_SECRET>"');
 
         return self::SUCCESS;
     }
