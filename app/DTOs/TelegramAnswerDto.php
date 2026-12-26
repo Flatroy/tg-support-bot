@@ -41,7 +41,7 @@ class TelegramAnswerDto
      *
      * @return null|self
      */
-    public static function fromData(array $dataAnswer, string $methodQuery = null): ?self
+    public static function fromData(array $dataAnswer, ?string $methodQuery = null): ?self
     {
         try {
             if (empty($dataAnswer)) {
