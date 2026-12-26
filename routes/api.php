@@ -10,6 +10,7 @@ use App\Http\Controllers\WahaBotController;
 use App\Http\Controllers\WahaValidationController;
 use App\Http\Controllers\WhatsAppBotController;
 use App\Middleware\ApiQuery;
+use App\Middleware\GowaQuery;
 use App\Middleware\TelegramQuery;
 use App\Middleware\VkQuery;
 use App\Middleware\WhatsAppQuery;
@@ -61,7 +62,7 @@ Route::group([
 Route::group([
     'prefix' => 'gowa',
 ], function () {
-    Route::post('bot', [GowaBotController::class, 'bot_query']);
+    Route::post('bot', [GowaBotController::class, 'bot_query'])->middleware(GowaQuery::class);
 });
 
 Route::group([
